@@ -1,0 +1,17 @@
+.git
+
+.github
+
+workspace
+
+data
+
+docs
+
+README.md
+
+*.log
+
+node_modules
+
+__pycache__

@@ -1,0 +1,15 @@
+.env
+data/
+.vscode/
+node_modules/
+*.log
+.DS_Store
+__pycache__/
+*.pyc
+.cache/
+dist/
+build/
+coverage/
+.idea/
+*.swp
+devcontainer-lock.json
