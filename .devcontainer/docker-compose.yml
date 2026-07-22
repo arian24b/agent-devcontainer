@@ -1,0 +1,50 @@
+name: ai-devcontainer
+services:
+  devcontainer:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+    env_file:
+      - .env
+    volumes:
+      - ${WORKSPACE_PATH:-../workspace}:/workspace
+      - ${CLAUDE_HOME:-../data/claude}:/home/vscode/.claude
+      - ${NPM_CACHE:-../data/npm}:/home/vscode/.npm
+      - ${PIP_CACHE:-../data/pip}:/home/vscode/.cache/pip
+      - ${GO_MOD_CACHE:-../data/go/pkg}:/go/pkg
+      - ${GO_CACHE:-../data/go/build}:/home/vscode/.cache/go-build
+      - ${DOCKER_SOCKET:-/var/run/docker.sock}:/var/run/docker.sock
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    init: true
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+    tmpfs:
+      - /tmp
+    ulimits:
+      nofile:
+        soft: 65535
+        hard: 65535
+    networks:
+      - ai-dev
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "python3 --version >/dev/null && node --version >/dev/null && go version >/dev/null && docker version >/dev/null"
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+networks:
+  ai-dev:
+    driver: bridge

@@ -1,0 +1,14 @@
+{
+    "recommendations": [
+        "ms-python.python",
+        "golang.go",
+        "ms-azuretools.vscode-docker",
+        "redhat.vscode-yaml",
+        "github.vscode-github-actions",
+        "timonwong.shellcheck",
+        "esbenp.prettier-vscode",
+        "EditorConfig.EditorConfig"
+        "eamodio.gitlens",
+        "ms-vscode.makefile-tools"
+    ]
+}

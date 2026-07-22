@@ -25,4 +25,8 @@ RUN apt-get update && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
+COPY .devcontainer/scripts/ /opt/devcontainer-scripts/
+COPY .devcontainer/config/ /opt/devcontainer-config/
+ENV DEVCONTAINER_CONFIG_DIR=/opt/devcontainer-config
+
 WORKDIR /workspace

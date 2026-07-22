@@ -1,0 +1,30 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build",
+            "type": "shell",
+            "command": "make build"
+        },
+        {
+            "label": "Shell",
+            "type": "shell",
+            "command": "make shell"
+        },
+        {
+            "label": "Doctor",
+            "type": "shell",
+            "command": "make doctor"
+        },
+        {
+            "label": "Logs",
+            "type": "shell",
+            "command": "make logs"
+        },
+        {
+            "label": "Restart",
+            "type": "shell",
+            "command": "make restart"
+        }
+    ]
+}

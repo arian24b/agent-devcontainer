@@ -1,0 +1,48 @@
+{
+    "name": "AI Agent Development",
+    "dockerComposeFile": [
+        "docker-compose.yml"
+    ],
+    "service": "devcontainer",
+    "workspaceFolder": "/workspace",
+    "remoteUser": "vscode",
+    "updateRemoteUserUID": true,
+    "shutdownAction": "stopCompose",
+    "overrideCommand": false,
+    "features": {
+        "ghcr.io/devcontainers/features/node:1": {
+            "version": "lts"
+        },
+        "ghcr.io/devcontainers/features/python:1": {
+            "version": "3.14"
+        },
+        "ghcr.io/devcontainers/features/go:1": {
+            "version": "1.24"
+        },
+        "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {},
+        "ghcr.io/devcontainers/features/github-cli:1": {}
+    },
+    "postCreateCommand": "bash /opt/devcontainer-scripts/init.sh",
+    "postStartCommand": "bash /opt/devcontainer-scripts/healthcheck.sh",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "golang.go",
+                "ms-azuretools.vscode-docker",
+                "github.vscode-github-actions",
+                "timonwong.shellcheck",
+                "redhat.vscode-yaml",
+                "esbenp.prettier-vscode",
+                "EditorConfig.EditorConfig",
+                "eamodio.gitlens"
+            ],
+            "settings": {
+                "files.eol": "\n",
+                "terminal.integrated.defaultProfile.linux": "bash",
+                "python.defaultInterpreterPath": "/usr/local/bin/python",
+                "editor.formatOnSave": true
+            }
+        }
+    }
+}
