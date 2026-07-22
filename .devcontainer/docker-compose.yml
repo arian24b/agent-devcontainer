@@ -6,6 +6,11 @@ services:
       dockerfile: .devcontainer/Dockerfile
     env_file:
       - .env
+    environment:
+      - HTTP_PROXY=${HTTP_PROXY:-}
+      - HTTPS_PROXY=${HTTPS_PROXY:-}
+      - NO_PROXY=${NO_PROXY:-}
+      - TZ=${TZ:-UTC}
     volumes:
       - ${WORKSPACE_PATH:-../workspace}:/workspace
       - ${CLAUDE_HOME:-../data/claude}:/home/vscode/.claude
@@ -14,6 +19,7 @@ services:
       - ${GO_MOD_CACHE:-../data/go/pkg}:/go/pkg
       - ${GO_CACHE:-../data/go/build}:/home/vscode/.cache/go-build
       - ${DOCKER_SOCKET:-/var/run/docker.sock}:/var/run/docker.sock
+    user: "${UID:-1000}:${GID:-1000}"
     working_dir: /workspace
     stdin_open: true
     tty: true
